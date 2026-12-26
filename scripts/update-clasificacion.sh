@@ -4,6 +4,9 @@
 # data/clasificacion_ajustes.json (partidos que la FCF tiene mal registrados).
 #
 # Ejecutar en local: la FCF (CloudFront) bloquea las IPs de GitHub Actions.
+# Si la FCF responde con un challenge del WAF (202 vacío), copia la cookie
+# aws-waf-token de un navegador (DevTools > Application > Cookies > fcf.cat) y
+# ejecuta: FCF_WAF_TOKEN=<valor> ./scripts/update-clasificacion.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -12,6 +15,7 @@ API="https://www.fcf.cat/api/competition"
 
 fetch() {
   curl -sSL --fail-with-body \
+    ${FCF_WAF_TOKEN:+-b "aws-waf-token=$FCF_WAF_TOKEN"} \
     -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36" \
     -H "Accept: application/json, text/plain, */*" \
     -H "Accept-Language: es-ES,es;q=0.9,ca;q=0.8,en;q=0.7" \
