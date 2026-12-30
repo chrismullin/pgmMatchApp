@@ -4,9 +4,23 @@
 # data/clasificacion_ajustes.json (partidos que la FCF tiene mal registrados).
 #
 # Ejecutar en local: la FCF (CloudFront) bloquea las IPs de GitHub Actions.
-# Si la FCF responde con un challenge del WAF (202 vacío), copia la cookie
-# aws-waf-token de un navegador (DevTools > Application > Cookies > fcf.cat) y
-# ejecuta: FCF_WAF_TOKEN=<valor> ./scripts/update-clasificacion.sh
+#
+# Si la FCF responde con un challenge del WAF (202 vacío; suele verse como un
+# error de jq), hace falta la cookie aws-waf-token. Para obtenerla:
+#   1. Abre https://www.fcf.cat/ en un navegador y deja que cargue
+#      (el navegador resuelve solo el challenge del WAF).
+#   2. Abre las DevTools (F12, o Cmd+Opt+I en Mac).
+#   3. Ve a Application (Chrome) / Storage (Firefox) > Cookies > https://www.fcf.cat.
+#   4. Copia el Value completo de la cookie "aws-waf-token" (sin espacios ni comillas).
+#      Alternativa: Network > cualquier petición a fcf.cat > Copy as cURL, y
+#      toma solo el valor de aws-waf-token del header Cookie.
+#   5. Ejecuta el script pasando el valor en FCF_WAF_TOKEN.
+#
+# Ejemplo:
+#   FCF_WAF_TOKEN='abcd1234-ef56-...:EQoAb1c2D3...:xYz...' ./scripts/update-clasificacion.sh
+#
+# El token caduca: si vuelve a fallar, repite los pasos. No lo guardes en
+# ficheros ni lo subas al repositorio.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

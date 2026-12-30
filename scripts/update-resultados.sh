@@ -3,9 +3,26 @@
 # regenera data/resultados_martinenc.json. Misma lógica que el workflow
 # update-resultados-martinenc.yml, para ejecutarlo en local cuando la FCF
 # bloquea las IPs de GitHub Actions (403 de CloudFront).
-# Si la FCF responde con un challenge del WAF (202 vacío), copia la cookie
-# aws-waf-token de un navegador (DevTools > Application > Cookies > fcf.cat) y
-# ejecuta: FCF_WAF_TOKEN=<valor> ./scripts/update-resultados.sh
+#
+# Si falla con "Respuesta vacía de la FCF ... WAF challenge", la FCF exige la
+# cookie aws-waf-token. Para obtenerla:
+#   1. Abre https://www.fcf.cat/ en Chrome/Firefox/Safari y deja que cargue
+#      (el navegador resuelve solo el challenge del WAF).
+#   2. Abre las DevTools (F12, o Cmd+Opt+I en Mac).
+#   3. Ve a la pestaña Application (Chrome) / Storage (Firefox) > Cookies >
+#      https://www.fcf.cat.
+#   4. Localiza la cookie "aws-waf-token" y copia su columna Value completa
+#      (es larga, con el formato <uuid>:<texto>:<texto>; sin espacios ni comillas).
+#      Alternativa: pestaña Network > cualquier petición a fcf.cat > clic
+#      derecho > Copy as cURL, y copia el valor de aws-waf-token del header
+#      Cookie (no pegues ni guardes el resto de cookies).
+#   5. Ejecuta el script pasando el valor en la variable FCF_WAF_TOKEN.
+#
+# Ejemplo:
+#   FCF_WAF_TOKEN='abcd1234-ef56-...:EQoAb1c2D3...:xYz...' ./scripts/update-resultados.sh
+#
+# El token caduca (minutos/horas): si vuelve a fallar, repite los pasos.
+# No lo guardes en ficheros ni lo subas al repositorio.
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
