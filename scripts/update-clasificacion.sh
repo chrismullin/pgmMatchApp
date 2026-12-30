@@ -57,9 +57,19 @@ jq -n --slurpfile aj data/clasificacion_ajustes.json --slurpfile pa "$tmp/partid
                  and (.GOLES_FUERA | tonumber) == $a.registrado.fuera)] | length > 0)
     | $a ]' > "$tmp/ajustes_activos.json"
 
+# Partidos suspendidos (ESTADO 3) con un marcador distinto de 0-0 informado a
+# mano en "suspendidos": cuentan en la clasificación mientras la FCF los siga
+# mostrando como suspendidos (si los reprograma y juega, dejan de aplicarse).
+jq -n --slurpfile aj data/clasificacion_ajustes.json --slurpfile pa "$tmp/partidos.json" '
+  [ ($aj[0].suspendidos // [])[] as $s
+    | select([$pa[0].partidos[][]
+        | select(.CODEQUIPO_CASA == $s.casa and .CODEQUIPO_FUERA == $s.fuera and .ESTADO == "3")] | length > 0)
+    | $s ]' > "$tmp/suspendidos_activos.json"
+
 jq -n \
   --slurpfile cl "$tmp/clasificacion.json" \
   --slurpfile aj "$tmp/ajustes_activos.json" \
+  --slurpfile su "$tmp/suspendidos_activos.json" \
   --slurpfile all data/clasificacion_ajustes.json '
   def stats($gf; $gc): {
     pt: (if $gf > $gc then 3 elif $gf == $gc then 1 else 0 end),
@@ -86,13 +96,19 @@ jq -n \
       | (stats($a.real.fuera; $a.real.casa)) as $af
       | .[$a.casa]  |= (sumar(restar($ac; $rc)) | .ajustado = true)
       | .[$a.fuera] |= (sumar(restar($af; $rf)) | .ajustado = true))
+  | reduce $su[0][] as $x (.;
+      (stats($x.resultado.casa; $x.resultado.fuera)) as $c
+      | (stats($x.resultado.fuera; $x.resultado.casa)) as $f
+      | .[$x.casa]  |= (sumar($c) | .pj += 1 | .ajustado = true)
+      | .[$x.fuera] |= (sumar($f) | .pj += 1 | .ajustado = true))
   | [.[]] | sort_by([-.pt, -(.gf - .gc), -.gf, .nombre])
   | to_entries
   | map(.value + {pos: (.key + 1), dg: (.value.gf - .value.gc), promocion: $colores[.key]})
   | { updatedAt: (now | todate),
       grupId: $all[0].grupId,
       ajustes: ($aj[0] | map(.descripcion)),
+      provisional: ($su[0] | map(.descripcion)),
       equipos: . }
 ' > data/clasificacion_martinenc.json
 
-echo "Clasificación actualizada: $(jq '.equipos|length' data/clasificacion_martinenc.json) equipos, $(jq '.ajustes|length' data/clasificacion_martinenc.json) ajuste(s) aplicado(s)"
+echo "Clasificación actualizada: $(jq '.equipos|length' data/clasificacion_martinenc.json) equipos, $(jq '.ajustes|length' data/clasificacion_martinenc.json) ajuste(s) aplicado(s), $(jq '.provisional|length' data/clasificacion_martinenc.json) partido(s) suspendido(s) incluido(s)"

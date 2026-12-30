@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T15:27:39Z",
+  "updatedAt": "2026-12-30T15:45:08Z",
   "equipos": [
     {
       "nombre": "MARTINENC, F.C. S16 \"A\"",
@@ -2188,8 +2188,8 @@
       "CAMPO": "CAMP DE FUTBOL MPAL. CAN BUXERES",
       "COMIENZO1": "2026-12-20 12:00:00",
       "CERRADA": "1",
-      "GOLES_CASA": null,
-      "GOLES_FUERA": null,
+      "GOLES_CASA": "1",
+      "GOLES_FUERA": "2",
       "ESTADO": "3",
       "GRUPO": "GRUP 2",
       "GRUPO_CERRADO": "1",

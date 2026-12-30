@@ -59,7 +59,19 @@ jq '
   | map(reduce .[] as $m ({}; . * $m + {trackedTeams: ((.trackedTeams // []) + $m.trackedTeams | unique)}))
 ' $tmp/resultados_flat.json > $tmp/resultados_dedup.json
 
+# Marcador de partidos suspendidos (ESTADO 3) que la FCF deja sin goles:
+# se toma de "suspendidos" en data/clasificacion_ajustes.json.
 jq -n --slurpfile equipos data/martinenc.json --slurpfile matches $tmp/resultados_dedup.json \
-  '{updatedAt: (now | todate), equipos: $equipos[0].equipos, matches: ($matches[0] | sort_by(.COMIENZO1))}' \
+  --slurpfile aj data/clasificacion_ajustes.json \
+  '{updatedAt: (now | todate), equipos: $equipos[0].equipos,
+    matches: ($matches[0]
+      | map(. as $m
+          | (($aj[0].suspendidos // [])
+              | map(select(.casa == $m.CODEQUIPO_CASA and .fuera == $m.CODEQUIPO_FUERA))
+              | first // null) as $s
+          | if $m.ESTADO == "3" and $m.GOLES_CASA == null and $s != null
+            then . + {GOLES_CASA: ($s.resultado.casa | tostring), GOLES_FUERA: ($s.resultado.fuera | tostring)}
+            else . end)
+      | sort_by(.COMIENZO1))}' \
   > data/resultados_martinenc.json
 

@@ -39,6 +39,8 @@
     </table>
   </div>
 
+  <p class="nota" id="nota-provisional" hidden></p>
+
   <footer>Datos: Federació Catalana de Futbol (fcf.cat)</footer>
 </div>
 
@@ -104,6 +106,10 @@ document.querySelectorAll('th.sortable').forEach(th => {
 fetchJson(DATA_URL)
   .then(data => {
     equipos = data.equipos || [];
+    const prov = data.provisional || [];
+    const nota = document.getElementById('nota-provisional');
+    nota.hidden = prov.length === 0;
+    nota.textContent = prov.length ? `* Clasificación provisional: ${prov.join('; ')}.` : '';
     render();
     statusEl.textContent = `Actualizado: ${formatActualizado(data.updatedAt)}`;
   })

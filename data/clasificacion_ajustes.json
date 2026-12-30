@@ -5,8 +5,25 @@
       "descripcion": "Martinenc - Pª Barc. Anguera (jornada 3): la FCF lo tiene como 0-3 y el resultado real fue 3-2",
       "casa": "54304670",
       "fuera": "54313841",
-      "registrado": { "casa": 0, "fuera": 3 },
-      "real": { "casa": 3, "fuera": 2 }
+      "registrado": {
+        "casa": 0,
+        "fuera": 3
+      },
+      "real": {
+        "casa": 3,
+        "fuera": 2
+      }
+    }
+  ],
+  "suspendidos": [
+    {
+      "descripcion": "el Can Buxeres - Martinenc A (jornada 13) se suspendió en el minuto 78 con 1-2 y se ha contado ese resultado",
+      "casa": "54310809",
+      "fuera": "54304670",
+      "resultado": {
+        "casa": 1,
+        "fuera": 2
+      }
     }
   ]
 }

@@ -102,6 +102,14 @@ function isSuspendido(m) {
   return m.ESTADO === '3';
 }
 
+// Un partido suspendido con marcador distinto de 0-0 (suspendido en pleno
+// juego) conserva ese resultado: se muestra y cuenta en la clasificación.
+function marcadorSuspendido(m) {
+  if (!isSuspendido(m) || m.GOLES_CASA == null || m.GOLES_FUERA == null) return false;
+  const c = Number(m.GOLES_CASA), f = Number(m.GOLES_FUERA);
+  return !Number.isNaN(c) && !Number.isNaN(f) && (c !== 0 || f !== 0);
+}
+
 // A diferencia de otros.json/amistosos.json, aquí la API de liga informa de
 // forma fiable si el partido se ha jugado (ESTADO/CERRADA), sin necesidad de
 // heurísticos basados en la hora.
@@ -122,7 +130,9 @@ function formatCategoria(nombreCompeticion, grupo) {
 function buildMatchCard(m) {
   const jugado = isJugadoLiga(m);
   const esPropio = (m.trackedTeams || []).includes(OWN_CODE);
-  const centro = isSuspendido(m)
+  const centro = marcadorSuspendido(m)
+    ? matchCenterHtml(true, m.CODACTA, m.GOLES_CASA, m.GOLES_FUERA) + `<span class="badge-suspended">Suspendido</span>`
+    : isSuspendido(m)
     ? `<span class="badge-suspended">Suspendido</span>`
     : matchCenterHtml(jugado, m.CODACTA, m.GOLES_CASA, m.GOLES_FUERA);
   const casaUrl = equipoUrl(m.CODCLUB_CASA, m.CODEQUIPO_CASA);

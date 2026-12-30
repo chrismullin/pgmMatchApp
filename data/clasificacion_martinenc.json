@@ -1,8 +1,11 @@
 {
-  "updatedAt": "2026-12-30T15:30:22Z",
+  "updatedAt": "2026-12-30T15:45:07Z",
   "grupId": "58268544",
   "ajustes": [
     "Martinenc - Pª Barc. Anguera (jornada 3): la FCF lo tiene como 0-3 y el resultado real fue 3-2"
+  ],
+  "provisional": [
+    "el Can Buxeres - Martinenc A (jornada 13) se suspendió en el minuto 78 con 1-2 y se ha contado ese resultado"
   ],
   "equipos": [
     {
@@ -40,6 +43,23 @@
       "promocion": null
     },
     {
+      "teamId": "54304670",
+      "clubId": "1032",
+      "nombre": "MARTINENC, F.C. A",
+      "escudo": "00100_0000577607_martinenc-200x200.png",
+      "pt": 27,
+      "pj": 13,
+      "pg": 8,
+      "pe": 3,
+      "pp": 2,
+      "gf": 31,
+      "gc": 20,
+      "ajustado": true,
+      "pos": 3,
+      "dg": 11,
+      "promocion": null
+    },
+    {
       "teamId": "54319559",
       "clubId": "18476477",
       "nombre": "FUNDACIÓ ESPORTIVA GRAMA A",
@@ -52,25 +72,8 @@
       "gf": 24,
       "gc": 24,
       "ajustado": false,
-      "pos": 3,
-      "dg": 0,
-      "promocion": null
-    },
-    {
-      "teamId": "54304670",
-      "clubId": "1032",
-      "nombre": "MARTINENC, F.C. A",
-      "escudo": "00100_0000577607_martinenc-200x200.png",
-      "pt": 24,
-      "pj": 12,
-      "pg": 7,
-      "pe": 3,
-      "pp": 2,
-      "gf": 29,
-      "gc": 19,
-      "ajustado": true,
       "pos": 4,
-      "dg": 10,
+      "dg": 0,
       "promocion": null
     },
     {
@@ -164,15 +167,15 @@
       "nombre": "CAN BUXERES, F.C. A",
       "escudo": "00100_0000648509_canbuxeres_200x200.png",
       "pt": 14,
-      "pj": 12,
+      "pj": 13,
       "pg": 4,
       "pe": 2,
-      "pp": 6,
-      "gf": 28,
-      "gc": 26,
-      "ajustado": false,
+      "pp": 7,
+      "gf": 29,
+      "gc": 28,
+      "ajustado": true,
       "pos": 10,
-      "dg": 2,
+      "dg": 1,
       "promocion": null
     },
     {
