@@ -28,7 +28,7 @@ GRUP_ID=$(jq -r '.grupId' data/clasificacion_ajustes.json)
 API="https://www.fcf.cat/api/competition"
 
 fetch() {
-  curl -sSL --fail-with-body \
+  curl -sSL --fail-with-body -o "$2" \
     ${FCF_WAF_TOKEN:+-b "aws-waf-token=$FCF_WAF_TOKEN"} \
     -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36" \
     -H "Accept: application/json, text/plain, */*" \
@@ -37,13 +37,15 @@ fetch() {
     -H "Origin: https://www.fcf.cat" \
     -H "Sec-Fetch-Site: same-origin" -H "Sec-Fetch-Mode: cors" -H "Sec-Fetch-Dest: empty" \
     "$1"
+  # El WAF de CloudFront puede devolver 202 con cuerpo vacío (challenge JS)
+  [ -s "$2" ] || { echo "Respuesta vacía de la FCF para $1: WAF challenge (usa FCF_WAF_TOKEN)" >&2; exit 1; }
 }
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-fetch "$API/classificacio?grupId=${GRUP_ID}" > "$tmp/clasificacion.json"
-fetch "$API/partidos?grupId=${GRUP_ID}" > "$tmp/partidos.json"
+fetch "$API/classificacio?grupId=${GRUP_ID}" "$tmp/clasificacion.json"
+fetch "$API/partidos?grupId=${GRUP_ID}" "$tmp/partidos.json"
 
 # Un ajuste solo se aplica mientras la FCF siga mostrando el partido con el
 # resultado erróneo; si lo corrige, se ignora para no contarlo dos veces.
