@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T13:27:59Z",
+  "updatedAt": "2026-12-30T15:27:48Z",
   "grupId": "58268544",
   "ajustes": [
     "Martinenc - Pª Barc. Anguera (jornada 3): la FCF lo tiene como 0-3 y el resultado real fue 3-2"
@@ -57,6 +57,23 @@
       "promocion": null
     },
     {
+      "teamId": "54304670",
+      "clubId": "1032",
+      "nombre": "MARTINENC, F.C. A",
+      "escudo": "00100_0000577607_martinenc-200x200.png",
+      "pt": 24,
+      "pj": 12,
+      "pg": 7,
+      "pe": 3,
+      "pp": 2,
+      "gf": 29,
+      "gc": 19,
+      "ajustado": true,
+      "pos": 4,
+      "dg": 10,
+      "promocion": null
+    },
+    {
       "teamId": "54313841",
       "clubId": "1252",
       "nombre": "Pª BARC. ANGUERA A",
@@ -69,7 +86,7 @@
       "gf": 26,
       "gc": 16,
       "ajustado": true,
-      "pos": 4,
+      "pos": 5,
       "dg": 10,
       "promocion": null
     },
@@ -86,25 +103,8 @@
       "gf": 30,
       "gc": 18,
       "ajustado": false,
-      "pos": 5,
-      "dg": 12,
-      "promocion": null
-    },
-    {
-      "teamId": "54304670",
-      "clubId": "1032",
-      "nombre": "MARTINENC, F.C. A",
-      "escudo": "00100_0000577607_martinenc-200x200.png",
-      "pt": 21,
-      "pj": 11,
-      "pg": 6,
-      "pe": 3,
-      "pp": 2,
-      "gf": 28,
-      "gc": 19,
-      "ajustado": true,
       "pos": 6,
-      "dg": 9,
+      "dg": 12,
       "promocion": null
     },
     {
@@ -147,15 +147,15 @@
       "nombre": "VINYETS MOLI-VELL, C.F. A",
       "escudo": "00100_0000782438_vinyetsmolivell_200x200.png",
       "pt": 19,
-      "pj": 12,
+      "pj": 13,
       "pg": 6,
       "pe": 1,
-      "pp": 5,
+      "pp": 6,
       "gf": 21,
-      "gc": 24,
+      "gc": 25,
       "ajustado": false,
       "pos": 9,
-      "dg": -3,
+      "dg": -4,
       "promocion": null
     },
     {

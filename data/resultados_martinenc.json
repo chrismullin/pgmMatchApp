@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T13:27:58Z",
+  "updatedAt": "2026-12-30T15:27:39Z",
   "equipos": [
     {
       "nombre": "MARTINENC, F.C. S16 \"A\"",
@@ -1954,9 +1954,9 @@
       "CAMPO": "CAMP DE FUTBOL CEM GUINARDÓ",
       "COMIENZO1": "2026-12-12 18:05:00",
       "CERRADA": "1",
-      "GOLES_CASA": null,
-      "GOLES_FUERA": null,
-      "ESTADO": "3",
+      "GOLES_CASA": "1",
+      "GOLES_FUERA": "0",
+      "ESTADO": "1",
       "GRUPO": "GRUP 2",
       "GRUPO_CERRADO": "1",
       "LATITUD": "41.416368",
